@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PrepMaster — English Prepositions</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --bg2: #eee9e0;
+  --card: #ffffff;
+  --ink: #1a1714;
+  --ink2: #5a5550;
+  --ink3: #9a9590;
+  --accent: #e85d2f;
+  --accent2: #2f7fe8;
+  --accent3: #27a96c;
+  --warn: #e8a82f;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.13);
+  --transition: 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="dark"] {
+  --bg: #141210;
+  --bg2: #1e1c19;
+  --card: #242220;
+  --ink: #f0ede8;
+  --ink2: #a8a49f;
+  --ink3: #6a6560;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.55);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* ── SPLASH ── */
+#splash {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px;
+  animation: splashOut 0.5s 1.8s forwards;
+}
+@keyframes splashOut { to { opacity:0; pointer-events:none; } }
+#splash h1 { font-family:'Fraunces',serif; color:#fff; font-size: clamp(2.5rem,8vw,4.5rem); font-weight:800; letter-spacing:-2px; }
+#splash p { color: rgba(255,255,255,0.5); font-size:1rem; letter-spacing:2px; text-transform:uppercase; }
+.splash-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); animation: pulse 1s ease-in-out infinite alternate; }
+
+/* ── NAV ── */
+#topnav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,244,239,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bg2);
+  padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  transition: background 0.3s;
+}
+[data-theme="dark"] #topnav { background: rgba(20,18,16,0.92); }
+.nav-logo { font-family:'Fraunces',serif; font-size:1.35rem; font-weight:800; letter-spacing:-0.5px; }
+.nav-logo span { color: var(--accent); }
+.nav-actions { display:flex; align-items:center; gap:10px; }
+.nav-pill {
+  padding: 6px 14px; border-radius:99px; border:none; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:.8rem; font-weight:500;
+  background:var(--bg2); color:var(--ink); transition:all 0.2s;
+}
+.nav-pill:hover { background:var(--accent); color:#fff; }
+.nav-pill.active { background:var(--accent); color:#fff; }
+#darkBtn { width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;background:var(--bg2);color:var(--ink);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s; }
+#darkBtn:hover { background:var(--ink);color:var(--bg); }
+
+/* ── BOTTOM NAV ── */
+#bottomnav {
+  position: fixed; bottom:0; left:0; right:0; z-index:100;
+  background: var(--card);
+  border-top: 1px solid var(--bg2);
+  display: flex; justify-content: space-around; align-items: center;
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+.bnav-btn {
+  flex:1; height:100%; border:none; background:none; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px; color:var(--ink3); transition:color 0.2s; font-size:.62rem; font-weight:500; letter-spacing:.3px;
+}
+.bnav-btn .bnav-icon { font-size:1.3rem; transition: transform 0.2s; }
+.bnav-btn.active { color:var(--accent); }
+.bnav-btn.active .bnav-icon { transform:scale(1.18); }
+
+/* ── MAIN CONTENT ── */
+#app { padding: 24px 16px 100px; max-width: 800px; margin: 0 auto; }
+
+/* ── VIEWS ── */
+.view { display:none; animation: fadeUp 0.35s ease; }
+.view.active { display:block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── HOME ── */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--ink) 0%, #3a2e28 100%);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.welcome-banner::before {
+  content:''; position:absolute; right:-40px; top:-40px;
+  width:200px; height:200px; border-radius:50%;
+  background: var(--accent); opacity:0.12;
+}
+.welcome-banner h2 { font-family:'Fraunces',serif; color:#fff; font-size:clamp(1.5rem,5vw,2rem); font-weight:800; line-height:1.2; margin-bottom:8px; }
+.welcome-banner p { color:rgba(255,255,255,0.6); font-size:.9rem; line-height:1.6; }
+.xp-bar-wrap { margin-top:20px; }
+.xp-label { display:flex; justify-content:space-between; color:rgba(255,255,255,0.5); font-size:.75rem; margin-bottom:6px; }
+.xp-bar { height:6px; background:rgba(255,255,255,0.15); border-radius:99px; overflow:hidden; }
+.xp-fill { height:100%; background:var(--accent); border-radius:99px; transition:width 0.8s ease; }
+
+.section-title { font-family:'Fraunces',serif; font-size:1.15rem; font-weight:600; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+
+.module-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px; }
+@media(max-width:420px) { .module-grid { grid-template-columns:1fr; } }
+.module-card {
+  background: var(--card); border-radius: var(--radius); padding:20px;
+  box-shadow: var(--shadow); cursor:pointer; transition: transform var(--transition), box-shadow 0.2s;
+  border: 2px solid transparent; position:relative; overflow:hidden;
+}
+.module-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.module-card.done { border-color:var(--accent3); }
+.module-card .mc-num { font-size:.7rem; font-weight:600; color:var(--ink3); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+.module-card h3 { font-family:'Fraunces',serif; font-size:1rem; font-weight:600; margin-bottom:4px; }
+.module-card p { font-size:.78rem; color:var(--ink2); line-height:1.5; }
+.mc-badge { position:absolute; top:14px; right:14px; font-size:.7rem; padding:3px 8px; border-radius:99px; background:var(--bg2); color:var(--ink2); }
+.module-card.done .mc-badge { background:var(--accent3); color:#fff; }
+.mc-progress { margin-top:12px; height:4px; background:var(--bg2); border-radius:99px; overflow:hidden; }
+.mc-progress-fill { height:100%; border-radius:99px; background:var(--accent); transition:width 0.5s ease; }
+
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:28px; }
+.stat-card { background:var(--card); border-radius: var(--radius); padding:16px 12px; box-shadow:var(--shadow); text-align:center; }
+.stat-num { font-family:'Fraunces',serif; font-size:1.8rem; font-weight:800; color:var(--accent); }
+.stat-lbl { font-size:.72rem; color:var(--ink3); margin-top:2px; }
+
+/* ── LESSON ── */
+.lesson-header { margin-bottom:24px; }
+.back-btn { display:inline-flex; align-items:center; gap:6px; border:none; background:none; cursor:pointer; color:var(--ink2); font-size:.85rem; padding:0; margin-bottom:16px; transition:color 0.2s; }
+.back-btn:hover { color:var(--accent); }
+.lesson-header h1 { font-family:'Fraunces',serif; font-size:clamp(1.5rem,5vw,2.2rem); font-weight:800; line-height:1.2; }
+.lesson-header .subtitle { color:var(--ink2); font-size:.9rem; margin-top:4px; }
+
+.objectives-box {
+  background:linear-gradient(135deg,rgba(232,93,47,0.08),rgba(47,127,232,0.08));
+  border:1px solid rgba(232,93,47,0.2); border-radius:var(--radius);
+  padding:18px 20px; margin-bottom:24px;
+}
+.objectives-box h4 { font-size:.75rem; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+.objectives-box ul { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.objectives-box li { font-size:.88rem; display:flex; gap:8px; color:var(--ink2); }
+.objectives-box li::before { content:'→'; color:var(--accent); flex-shrink:0; }
+
+.lesson-section { background:var(--card); border-radius:var(--radius); padding:22px; margin-bottom:16px; box-shadow:var(--shadow); }
+.lesson-section h3 { font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.section-tag {
+  display:inline-block; padding:2px 10px; border-radius:99px; font-size:.68rem; font-weight:600;
+  text-transform:uppercase; letter-spacing:.5px; background:var(--bg2); color:var(--ink2);
+}
+.lesson-section p { font-size:.9rem; line-height:1.75; color:var(--ink2); margin-bottom:10px; }
+.lesson-section p:last-child { margin-bottom:0; }
+
+.keyword { display:inline-block; background:rgba(232,93,47,0.12); color:var(--accent); padding:1px 7px; border-radius:6px; font-weight:600; }
+.keyword2 { display:inline-block; background:rgba(47,127,232,0.12); color:var(--accent2); padding:1px 7px; border-radius:6px; font-weight:600; }
+.keyword3 { display:inline-block; background:rgba(39,169,108,0.12); color:var(--accent3); padding:1px 7px; border-radius:6px; font-weight:600; }
+
+.example-block {
+  background:var(--bg); border-left:3px solid var(--accent); padding:12px 16px;
+  border-radius:0 10px 10px 0; margin:10px 0;
+}
+.example-block p { font-style:italic; color:var(--ink); font-size:.88rem; margin:0; }
+.example-block .ex-note { font-style:normal; font-size:.78rem; color:var(--ink3); margin-top:4px; }
+
+.rule-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:14px 0; }
+@media(max-width:500px) { .rule-grid { grid-template-columns:1fr; } }
+.rule-pill {
+  background:var(--bg); border-radius:12px; padding:14px; text-align:center;
+}
+.rule-pill .rp-word { font-family:'Fraunces',serif; font-size:1.5rem; font-weight:800; }
+.rule-pill p { font-size:.75rem; color:var(--ink2); margin-top:4px; line-height:1.4; }
+
+.mnemonic-box {
+  background:linear-gradient(135deg,#fff8f0,#fff0f8);
+  border-radius:12px; padding:16px; margin:14px 0;
+  border:1px dashed rgba(232,93,47,0.3);
+}
+[data-theme="dark"] .mnemonic-box { background:linear-gradient(135deg,#2a1f18,#2a1822); }
+.mnemonic-box .mn-title { font-size:.72rem; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+.mnemonic-box p { font-size:.88rem; color:var(--ink); font-weight:500; margin:0; }
+
+.mistake-box {
+  background:rgba(232,168,47,0.08); border:1px solid rgba(232,168,47,0.3);
+  border-radius:12px; padding:16px; margin:14px 0;
+}
+.mistake-box .mk-title { font-size:.72rem; font-weight:600; color:var(--warn); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.mistake-box .mk-row { display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; font-size:.85rem; }
+.mk-wrong { color:#c0392b; text-decoration:line-through; }
+.mk-right { color:var(--accent3); }
+
+.lesson-cta {
+  display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;
+}
+.btn-primary {
+  flex:1; min-width:140px; padding:14px 24px; border-radius:99px; border:none; cursor:pointer;
+  background:var(--accent); color:#fff; font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:600;
+  transition:all var(--transition); box-shadow:0 4px 16px rgba(232,93,47,0.3);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(232,93,47,0.4); }
+.btn-secondary {
+  flex:1; min-width:120px; padding:14px 24px; border-radius:99px; cursor:pointer;
+  background:var(--card); color:var(--ink); font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:600;
+  border:2px solid var(--bg2); transition:all 0.2s;
+}
+.btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ── QUIZ ── */
+.quiz-wrap { max-width:620px; margin:0 auto; }
+.quiz-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.quiz-counter { font-size:.82rem; color:var(--ink2); font-weight:500; }
+.quiz-score-live { font-size:.82rem; color:var(--accent3); font-weight:600; }
+.quiz-progress-bar { height:6px; background:var(--bg2); border-radius:99px; overflow:hidden; margin-bottom:28px; }
+.quiz-progress-fill { height:100%; background:var(--accent); border-radius:99px; transition:width 0.4s ease; }
+
+.quiz-card {
+  background:var(--card); border-radius:var(--radius); padding:28px 24px;
+  box-shadow:var(--shadow-lg); margin-bottom:20px;
+  animation: fadeUp 0.3s ease;
+}
+.quiz-type-tag { font-size:.68rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--ink3); margin-bottom:10px; }
+.quiz-question { font-family:'Fraunces',serif; font-size:clamp(1rem,3vw,1.25rem); font-weight:600; line-height:1.5; margin-bottom:22px; }
+.quiz-blank { display:inline-block; min-width:60px; border-bottom:2px solid var(--accent); padding:0 4px; text-align:center; color:var(--accent); font-style:italic; }
+
+.options-grid { display:grid; gap:10px; }
+.option-btn {
+  width:100%; padding:14px 18px; border-radius:12px; border:2px solid var(--bg2);
+  background:var(--bg); cursor:pointer; text-align:left;
+  font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:400; color:var(--ink);
+  transition:all 0.2s; display:flex; align-items:center; gap:10px;
+}
+.option-btn:hover:not([disabled]) { border-color:var(--accent); background:rgba(232,93,47,0.06); }
+.option-btn.selected { border-color:var(--accent2); background:rgba(47,127,232,0.08); color:var(--accent2); }
+.option-btn.correct { border-color:var(--accent3); background:rgba(39,169,108,0.1); color:var(--accent3); font-weight:600; }
+.option-btn.wrong { border-color:#e74c3c; background:rgba(231,76,60,0.08); color:#e74c3c; }
+.option-letter {
+  width:28px; height:28px; border-radius:50%; background:var(--bg2); display:flex; align-items:center; justify-content:center;
+  font-size:.75rem; font-weight:700; flex-shrink:0; transition:all 0.2s; color:var(--ink2);
+}
+.option-btn.selected .option-letter { background:var(--accent2); color:#fff; }
+.option-btn.correct .option-letter { background:var(--accent3); color:#fff; }
+.option-btn.wrong .option-letter { background:#e74c3c; color:#fff; }
+
+.feedback-box {
+  padding:14px 18px; border-radius:12px; margin-top:16px; font-size:.88rem; line-height:1.6;
+  animation: fadeUp 0.25s ease;
+}
+.feedback-box.correct { background:rgba(39,169,108,0.1); color:var(--accent3); border:1px solid rgba(39,169,108,0.25); }
+.feedback-box.wrong { background:rgba(231,76,60,0.08); color:#c0392b; border:1px solid rgba(231,76,60,0.2); }
+[data-theme="dark"] .feedback-box.wrong { color:#ff7070; }
+.feedback-box strong { display:block; margin-bottom:4px; }
+
+.quiz-nav { display:flex; gap:12px; margin-top:16px; }
+
+.quiz-result {
+  text-align:center; padding:40px 24px;
+  background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow-lg);
+  animation: fadeUp 0.4s ease;
+}
+.result-emoji { font-size:3.5rem; margin-bottom:16px; }
+.result-title { font-family:'Fraunces',serif; font-size:clamp(1.8rem,6vw,2.5rem); font-weight:800; margin-bottom:8px; }
+.result-score { font-size:3rem; font-weight:800; color:var(--accent); font-family:'Fraunces',serif; }
+.result-sub { color:var(--ink2); font-size:.9rem; margin-top:8px; margin-bottom:28px; }
+.result-stats { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:300px; margin:0 auto 28px; }
+.rs-card { background:var(--bg); border-radius:12px; padding:14px; }
+.rs-num { font-family:'Fraunces',serif; font-size:1.6rem; font-weight:800; }
+.rs-lbl { font-size:.72rem; color:var(--ink3); margin-top:2px; }
+.result-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* ── FLASHCARDS ── */
+.fc-wrap { max-width:620px; margin:0 auto; }
+.fc-controls { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+.fc-counter { font-size:.85rem; color:var(--ink2); }
+.fc-actions { display:flex; gap:8px; }
+.fc-action-btn {
+  padding:7px 14px; border-radius:99px; border:none; cursor:pointer;
+  background:var(--bg2); color:var(--ink); font-size:.78rem; font-weight:500; transition:all 0.2s;
+}
+.fc-action-btn:hover { background:var(--accent); color:#fff; }
+.fc-action-btn.active { background:var(--accent); color:#fff; }
+
+.flashcard-scene { perspective:1000px; width:100%; margin-bottom:20px; cursor:pointer; }
+.flashcard-inner {
+  position:relative; width:100%; min-height:260px;
+  transform-style:preserve-3d; transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  border-radius:var(--radius);
+}
+.flashcard-scene.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face {
+  position:absolute; inset:0; backface-visibility:hidden;
+  background:var(--card); border-radius:var(--radius);
+  box-shadow:var(--shadow-lg); padding:32px 28px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+}
+.flashcard-back { transform:rotateY(180deg); background:linear-gradient(135deg,var(--ink) 0%,#3a2e28 100%); }
+.flashcard-face .fc-tag { font-size:.68rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--ink3); margin-bottom:14px; }
+.flashcard-back .fc-tag { color:rgba(255,255,255,0.4); }
+.fc-main-text { font-family:'Fraunces',serif; font-size:clamp(1.4rem,5vw,2.2rem); font-weight:800; line-height:1.3; }
+.flashcard-back .fc-main-text { color:#fff; }
+.fc-hint { font-size:.82rem; color:var(--ink3); margin-top:10px; }
+.flashcard-back .fc-hint { color:rgba(255,255,255,0.5); }
+.fc-tap-hint { font-size:.72rem; color:var(--ink3); text-align:center; margin-bottom:12px; }
+
+.fc-rating { display:flex; gap:10px; justify-content:center; margin-bottom:20px; }
+.fc-rate-btn {
+  flex:1; max-width:140px; padding:12px; border-radius:12px; border:none; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:.85rem; font-weight:600; transition:all 0.2s;
+}
+.fc-rate-btn.good { background:rgba(39,169,108,0.12); color:var(--accent3); }
+.fc-rate-btn.good:hover { background:var(--accent3); color:#fff; }
+.fc-rate-btn.hard { background:rgba(232,168,47,0.12); color:var(--warn); }
+.fc-rate-btn.hard:hover { background:var(--warn); color:#fff; }
+.fc-rate-btn.again { background:rgba(231,76,60,0.1); color:#e74c3c; }
+.fc-rate-btn.again:hover { background:#e74c3c; color:#fff; }
+
+.fc-nav { display:flex; gap:12px; }
+
+.fc-progress-dots { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; }
+.fc-dot { width:10px; height:10px; border-radius:50%; background:var(--bg2); transition:all 0.3s; }
+.fc-dot.seen { background:var(--accent2); }
+.fc-dot.good { background:var(--accent3); }
+.fc-dot.hard { background:var(--warn); }
+.fc-dot.again { background:#e74c3c; }
+
+/* ── PRACTICE ── */
+.practice-intro { background:var(--card); border-radius:var(--radius); padding:24px; margin-bottom:20px; box-shadow:var(--shadow); }
+.practice-intro h2 { font-family:'Fraunces',serif; font-size:1.3rem; font-weight:800; margin-bottom:6px; }
+.practice-intro p { font-size:.88rem; color:var(--ink2); }
+.practice-selector { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+@media(max-width:400px) { .practice-selector { grid-template-columns:1fr; } }
+.practice-tile {
+  background:var(--bg); border-radius:14px; padding:18px 16px; cursor:pointer; text-align:center;
+  border:2px solid transparent; transition:all 0.2s;
+}
+.practice-tile:hover, .practice-tile.selected { border-color:var(--accent); background:rgba(232,93,47,0.06); }
+.practice-tile .pt-icon { font-size:1.8rem; margin-bottom:8px; }
+.practice-tile .pt-title { font-size:.9rem; font-weight:600; margin-bottom:2px; }
+.practice-tile .pt-sub { font-size:.75rem; color:var(--ink3); }
+
+/* ── ANIMATIONS ── */
+@keyframes pulse { from { opacity:0.4; } to { opacity:1; } }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.shake { animation:shake 0.35s ease; }
+@keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
+.pop { animation:pop 0.3s ease; }
+
+/* ── TABS ── */
+.tabs { display:flex; gap:6px; background:var(--bg2); padding:4px; border-radius:14px; margin-bottom:20px; }
+.tab-btn {
+  flex:1; padding:9px; border:none; border-radius:10px; cursor:pointer; font-family:'DM Sans',sans-serif;
+  font-size:.82rem; font-weight:500; background:none; color:var(--ink2); transition:all 0.2s;
+}
+.tab-btn.active { background:var(--card); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,0.1); font-weight:600; }
+
+.toast {
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:var(--bg); padding:10px 20px; border-radius:99px;
+  font-size:.85rem; font-weight:500; z-index:200;
+  opacity:0; transition:all 0.3s; pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+.mastery-badge {
+  display:inline-flex; align-items:center; gap:5px; padding:4px 12px; border-radius:99px;
+  font-size:.72rem; font-weight:600;
+}
+.mb-gold { background:rgba(232,168,47,0.15); color:var(--warn); }
+.mb-silver { background:rgba(130,130,130,0.15); color:#888; }
+.mb-bronze { background:rgba(180,100,60,0.15); color:#b46c3c; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-dot"></div>
+  <h1>PrepMaster</h1>
+  <p>English Prepositions</p>
+</div>
+
+<!-- TOP NAV -->
+<nav id="topnav">
+  <div class="nav-logo">Prep<span>Master</span></div>
+  <div class="nav-actions">
+    <span id="streakBadge" class="nav-pill">🔥 <span id="streakNum">0</span></span>
+    <button id="darkBtn" title="Toggle dark mode">🌙</button>
+  </div>
+</nav>
+
+<div id="app">
+  <!-- HOME VIEW -->
+  <div id="view-home" class="view active">
+    <div class="welcome-banner">
+      <h2>Master English Prepositions</h2>
+      <p>AT · ON · IN and more — fully interactive lessons, flashcards & quizzes</p>
+      <div class="xp-bar-wrap">
+        <div class="xp-label"><span>XP Progress</span><span id="xpLabel">0 / 500</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num" id="statLessons">0</div><div class="stat-lbl">Lessons Done</div></div>
+      <div class="stat-card"><div class="stat-num" id="statQuizScore">—</div><div class="stat-lbl">Best Quiz</div></div>
+      <div class="stat-card"><div class="stat-num" id="statCards">0</div><div class="stat-lbl">Cards Learned</div></div>
+    </div>
+
+    <div class="section-title">📚 Learning Modules</div>
+    <div class="module-grid" id="moduleGrid"></div>
+
+    <div class="section-title">⚡ Quick Actions</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <button class="btn-primary" onclick="showView('quiz');initQuiz('mixed')">Take a Quiz</button>
+      <button class="btn-secondary" onclick="showView('flashcards');initFlashcards()">Study Cards</button>
+    </div>
+  </div>
+
+  <!-- LESSON VIEW -->
+  <div id="view-lesson" class="view">
+    <div id="lessonContent"></div>
+  </div>
+
+  <!-- QUIZ VIEW -->
+  <div id="view-quiz" class="view">
+    <div class="quiz-wrap">
+      <div id="quizSelectorWrap">
+        <div class="lesson-header">
+          <div class="section-title">🎯 Quiz Challenges</div>
+        </div>
+        <div class="tabs" id="quizTabBar">
+          <button class="tab-btn active" onclick="selectQuizTab(this,'mixed')">Mixed</button>
+          <button class="tab-btn" onclick="selectQuizTab(this,'time')">Time</button>
+          <button class="tab-btn" onclick="selectQuizTab(this,'position')">Position</button>
+          <button class="tab-btn" onclick="selectQuizTab(this,'other')">Other</button>
+        </div>
+        <div id="quizSelMeta" style="background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:20px;">
+          <p style="font-size:.9rem;color:var(--ink2);margin-bottom:16px;">Test your knowledge across all preposition units. Questions include multiple choice, true/false, and fill-in-the-blank.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;">
+            <div class="stat-card"><div class="stat-num" id="qSelCount">15</div><div class="stat-lbl">Questions</div></div>
+            <div class="stat-card"><div class="stat-num" id="qBestScore">—</div><div class="stat-lbl">Best Score</div></div>
+            <div class="stat-card"><div class="stat-num" id="qAttempts">0</div><div class="stat-lbl">Attempts</div></div>
+          </div>
+          <button class="btn-primary" onclick="startQuiz()" style="width:100%">Start Quiz →</button>
+        </div>
+      </div>
+      <div id="quizGameWrap" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS VIEW -->
+  <div id="view-flashcards" class="view">
+    <div class="fc-wrap">
+      <div class="section-title">🃏 Flashcard Review</div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="selectFCTab(this,'all')">All Cards</button>
+        <button class="tab-btn" onclick="selectFCTab(this,'hard')">Hard 🔴</button>
+        <button class="tab-btn" onclick="selectFCTab(this,'again')">Review 🔁</button>
+      </div>
+      <div id="flashcardArea"></div>
+    </div>
+  </div>
+
+  <!-- PRACTICE VIEW -->
+  <div id="view-practice" class="view">
+    <div class="section-title">✏️ Practice Exercises</div>
+    <div class="practice-intro">
+      <h2>Sentence Completion</h2>
+      <p>Fill in the correct preposition to complete each sentence. Based directly on the course exercises.</p>
+    </div>
+    <div id="practiceContent"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav id="bottomnav">
+  <button class="bnav-btn active" onclick="showView('home')" id="bn-home">
+    <span class="bnav-icon">🏠</span><span>Home</span>
+  </button>
+  <button class="bnav-btn" onclick="showView('lesson');renderModuleList()" id="bn-lesson">
+    <span class="bnav-icon">📖</span><span>Lessons</span>
+  </button>
+  <button class="bnav-btn" onclick="showView('quiz')" id="bn-quiz">
+    <span class="bnav-icon">🎯</span><span>Quiz</span>
+  </button>
+  <button class="bnav-btn" onclick="showView('flashcards');initFlashcards()" id="bn-flashcards">
+    <span class="bnav-icon">🃏</span><span>Cards</span>
+  </button>
+  <button class="bnav-btn" onclick="showView('practice');initPractice()" id="bn-practice">
+    <span class="bnav-icon">✏️</span><span>Practice</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const state = {
+  xp: 0, streak: 0, lessonsCompleted: [],
+  quizBests: {}, quizAttempts: {}, cardsLearned: 0,
+  fcRatings: {},  // cardId -> 'good'|'hard'|'again'
+  currentModule: null,
+  quiz: { set: 'mixed', questions: [], idx: 0, score: 0, answered: false, userAnswers: [] },
+  fc: { deck: [], idx: 0, set: 'all' }
+};
+
+function saveState() {
+  try { localStorage.setItem('prepmaster_v2', JSON.stringify(state)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem('prepmaster_v2');
+    if (s) { Object.assign(state, JSON.parse(s)); }
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════════
+// MODULES DATA
+// ═══════════════════════════════════════════
+const modules = [
+  {
+    id: 'time1',
+    title: 'AT / ON / IN — Time',
+    subtitle: 'Units 121–122',
+    desc: 'Time expressions: at 5 o\'clock, on Friday, in June',
+    icon: '⏰',
+    color: 'var(--accent)',
+    objectives: [
+      'Use AT for specific times of day',
+      'Use ON for days and dates',
+      'Use IN for longer periods (months, years, seasons)',
+      'Understand ON TIME vs IN TIME',
+      'Know AT THE END vs IN THE END'
+    ],
+    sections: [
+      {
+        title: 'The Three Rules',
+        tag: 'Core Concept',
+        content: `The prepositions <span class="keyword">AT</span>, <span class="keyword2">ON</span>, and <span class="keyword3">IN</span> each describe different kinds of time. Think of them as zooming in or out on the calendar.`,
+        rule: [
+          { word: 'AT', color: 'var(--accent)', desc: 'Specific times of day', examples: ['at 5 o\'clock', 'at midnight', 'at lunchtime', 'at sunset'] },
+          { word: 'ON', color: 'var(--accent2)', desc: 'Days and specific dates', examples: ['on Friday', 'on 16 May', 'on New Year\'s Day', 'on my birthday'] },
+          { word: 'IN', color: 'var(--accent3)', desc: 'Longer periods', examples: ['in June', 'in 2012', 'in winter', 'in the 1990s'] }
+        ]
+      },
+      {
+        title: 'Special AT Expressions',
+        tag: 'Key Phrases',
+        content: `Some important phrases always use <span class="keyword">AT</span>:`,
+        examples: [
+          { s: 'at the moment / at present', n: '(= now) "I\'m busy at the moment."' },
+          { s: 'at the same time', n: '"Kate and I arrived at the same time."' },
+          { s: 'at the weekend / at weekends', n: '"Will you be here at the weekend?"' },
+          { s: 'at Christmas (but: on Christmas Day)', n: '"Do you give presents at Christmas?"' },
+          { s: 'at night (nights in general)', n: '"I don\'t like working at night."' },
+          { s: 'in the night (a particular night)', n: '"I was woken by a noise in the night."' }
+        ]
+      },
+      {
+        title: 'Morning / Afternoon / Evening',
+        tag: 'Tricky Pattern',
+        content: `This pattern trips many learners! Use <span class="keyword3">IN</span> for general periods, but <span class="keyword2">ON</span> when a day is specified:`,
+        examples: [
+          { s: 'in the morning → on Friday morning', n: '' },
+          { s: 'in the afternoon → on Sunday afternoon', n: '' },
+          { s: 'in the evening → on Monday evening', n: '' }
+        ]
+      },
+      {
+        title: 'No Preposition Rule',
+        tag: 'Common Mistake',
+        content: `Never use AT / ON / IN before: <strong>last, next, this, every</strong>`,
+        mistakes: [
+          { wrong: 'on next Friday', right: 'next Friday' },
+          { wrong: 'in last June', right: 'last June' },
+          { wrong: 'on this Monday', right: 'this Monday' }
+        ],
+        mnemonic: '🧠 Memory Trick: "LNTE" — Last, Next, This, Every — these words carry time themselves, so no preposition needed!'
+      },
+      {
+        title: 'Future: IN a few minutes',
+        tag: 'Unit 121D',
+        content: `Use <span class="keyword3">IN</span> to say something will happen from a point in the future:`,
+        examples: [
+          { s: 'The train leaves in a few minutes.', n: '(= a few minutes from now)' },
+          { s: 'He\'ll be back in a week.', n: '(= a week from now)' },
+          { s: 'I learnt to drive in four weeks.', n: '(= it took four weeks)' }
+        ]
+      },
+      {
+        title: 'ON TIME vs IN TIME',
+        tag: 'Unit 122',
+        content: `These two are easily confused!`,
+        examples: [
+          { s: 'on time = punctual, not late', n: '"The train left on time." (at the planned time)' },
+          { s: 'in time = soon enough', n: '"Will you be home in time for dinner?"' },
+          { s: 'just in time = almost too late', n: '"We got there just in time for the train."' }
+        ],
+        mnemonic: '🧠 Think: "ON time" = clock-accurate. "IN time" = made it with time to spare.'
+      },
+      {
+        title: 'AT THE END vs IN THE END',
+        tag: 'Unit 122B',
+        content: `Another classic confusion:`,
+        examples: [
+          { s: 'at the end (of something) = at the time it ends', n: '"At the end of the film, everyone applauded."' },
+          { s: 'in the end = finally', n: '"We had problems. In the end, we sold the car."' }
+        ],
+        mistakes: [
+          { wrong: 'in the end of January', right: 'at the end of January' },
+          { wrong: 'at the end he gave up', right: 'in the end he gave up' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'position1',
+    title: 'IN / AT / ON — Position 1',
+    subtitle: 'Unit 123',
+    desc: 'Physical locations: rooms, doors, surfaces',
+    icon: '📍',
+    color: 'var(--accent2)',
+    objectives: [
+      'Use IN for enclosed spaces (rooms, buildings, countries)',
+      'Use AT for points and specific locations',
+      'Use ON for surfaces, floors, and pages'
+    ],
+    sections: [
+      {
+        title: 'IN — Enclosed Spaces',
+        tag: 'Core Concept',
+        content: `<span class="keyword3">IN</span> is used when something is inside or enclosed within something:`,
+        examples: [
+          { s: 'in a room / in a building / in a box', n: '' },
+          { s: 'in a garden / in a town / in the city centre', n: '' },
+          { s: 'in a pool / in the sea / in a river', n: '' },
+          { s: '"When we were in Italy, we spent a few days in Venice."', n: '' }
+        ]
+      },
+      {
+        title: 'AT — Points and Specific Locations',
+        tag: 'Core Concept',
+        content: `<span class="keyword">AT</span> is used for specific points or locations you arrive at or pass through:`,
+        examples: [
+          { s: 'at the bus stop / at the door / at the window', n: '' },
+          { s: 'at the traffic lights / at the roundabout', n: '' },
+          { s: 'at reception / at her desk', n: '' }
+        ]
+      },
+      {
+        title: 'ON — Surfaces',
+        tag: 'Core Concept',
+        content: `<span class="keyword2">ON</span> is used when something is on a surface or attached to it:`,
+        examples: [
+          { s: 'on the floor / on the ground / on the grass / on a chair', n: '' },
+          { s: 'on the ceiling / on the wall / on the door', n: '' },
+          { s: 'on page seven / on an island', n: '' }
+        ]
+      },
+      {
+        title: 'Compare IN vs AT',
+        tag: 'Key Contrast',
+        content: `The difference between <span class="keyword3">IN</span> (inside the building) and <span class="keyword">AT</span> (at a point/location):`,
+        examples: [
+          { s: '"There were a lot of people IN the shop." (crowded inside)', n: '' },
+          { s: '"Turn left AT the shop." (the shop as a turning point)', n: '' },
+          { s: '"I\'ll meet you IN the hotel lobby." (inside)', n: '' },
+          { s: '"I\'ll meet you AT the entrance to the hotel." (outside)', n: '' }
+        ]
+      },
+      {
+        title: 'Compare IN vs ON (bottle)',
+        tag: 'Tricky Pair',
+        content: `IN = inside, ON = on the surface:`,
+        examples: [
+          { s: '"There is some water IN the bottle."', n: '(the water is inside)' },
+          { s: '"There is a label ON the bottle."', n: '(the label is on the surface)' },
+          { s: '"There is somebody AT the door."', n: '(at the point of the door)' },
+          { s: '"There is a notice ON the door."', n: '(attached to the surface)' }
+        ],
+        mnemonic: '🧠 IN = surrounded by it. ON = touching the surface. AT = a specific point.'
+      }
+    ]
+  },
+  {
+    id: 'position2',
+    title: 'IN / AT / ON — Position 2',
+    subtitle: 'Unit 124',
+    desc: 'Rows, floors, maps, coasts, corners',
+    icon: '🗺️',
+    color: 'var(--accent3)',
+    objectives: [
+      'Use IN for lines, photos, newspapers, offices',
+      'Use ON for floors, maps, lists, websites, coasts',
+      'Use AT for top/bottom/end of things',
+      'Know in the corner vs at/on the corner'
+    ],
+    sections: [
+      {
+        title: 'IN — Abstract Groupings',
+        tag: 'Extended Uses',
+        content: `<span class="keyword3">IN</span> is used for:`,
+        examples: [
+          { s: 'in a line / in a row / in a queue', n: '"I like to sit in the front row."' },
+          { s: 'in a picture / in a photo / in a newspaper', n: '"Who is the woman in that picture?"' },
+          { s: 'in an office / in a department', n: '"Amy works in the sales department."' },
+          { s: 'in the sky / in the world', n: '"There isn\'t a cloud in the sky."' },
+          { s: 'in the country (= not in a town)', n: '"Do you live in a city or in the country?"' }
+        ]
+      },
+      {
+        title: 'ON — More Surfaces & Places',
+        tag: 'Extended Uses',
+        content: `<span class="keyword2">ON</span> is used for:`,
+        examples: [
+          { s: 'on the left / on the right', n: '"Do you drive on the left or right?"' },
+          { s: 'on the ground / first / second floor', n: '"Our apartment is on the second floor."' },
+          { s: 'on a map / on a menu / on a list / on a website', n: '"Find information on our website."' },
+          { s: 'on a river / on a road / on the coast', n: '"Vienna is on the Danube."' },
+          { s: 'on the way (home, etc.)', n: '"We stopped at a shop on the way home."' }
+        ]
+      },
+      {
+        title: 'AT — Top, Bottom, End',
+        tag: 'Positional Phrases',
+        content: `We say:`,
+        examples: [
+          { s: 'at the top (of …) / at the bottom (of …) / at the end (of …)', n: '' },
+          { s: '"Write your name at the top of the page."', n: '' },
+          { s: '"Jane lives at the other end of the street."', n: '' }
+        ]
+      },
+      {
+        title: 'Front & Back & Corner',
+        tag: 'Tricky Set',
+        content: `These require careful attention:`,
+        examples: [
+          { s: 'in the front / in the back — of a CAR', n: '"I was in the back of the car."' },
+          { s: 'at the front / at the back — of a building/theatre', n: '"The garden is at the back of the house."' },
+          { s: 'on the front / on the back — of paper/envelope', n: '"I wrote the date on the back of the photo."' },
+          { s: 'in the corner — of a ROOM', n: '"The TV is in the corner of the room."' },
+          { s: 'at/on the corner — of a STREET', n: '"There\'s a shop at/on the corner."' }
+        ],
+        mnemonic: '🧠 Car uses IN (you are enclosed). Building uses AT (you are at a position). Paper uses ON (it\'s a surface).'
+      }
+    ]
+  },
+  {
+    id: 'position3',
+    title: 'IN / AT / ON — Position 3',
+    subtitle: 'Unit 125',
+    desc: 'Hospital, school, work, transport',
+    icon: '🏥',
+    color: 'var(--warn)',
+    objectives: [
+      'Know fixed phrases: in bed, in hospital, in prison',
+      'Know fixed phrases: at home, at work, at school',
+      'Use AT for events and performances',
+      'Use IN for cars, ON for public transport'
+    ],
+    sections: [
+      {
+        title: 'IN — Fixed Institutions',
+        tag: 'Fixed Phrases',
+        content: `These phrases with <span class="keyword3">IN</span> are fixed — don't add an article:`,
+        examples: [
+          { s: 'in bed', n: '"James isn\'t up yet. He\'s still in bed."' },
+          { s: 'in hospital', n: '"Anna\'s mother is in hospital."' },
+          { s: 'in prison', n: '"He\'s in prison for ten years."' }
+        ]
+      },
+      {
+        title: 'AT — Work, School, Home',
+        tag: 'Fixed Phrases',
+        content: `These phrases with <span class="keyword">AT</span> are also fixed:`,
+        examples: [
+          { s: 'at home / at work / at school / at university', n: '"I\'ll be at work until 5.30."' },
+          { s: 'Note: at home OR home (no preposition)', n: '"I\'ll be home all evening." OR "I\'ll be at home."' },
+          { s: 'But: do something at home', n: '"Shall we eat at home or go out?"' }
+        ]
+      },
+      {
+        title: 'AT — Events',
+        tag: 'Events & Buildings',
+        content: `Use <span class="keyword">AT</span> when somebody is at an event:`,
+        examples: [
+          { s: 'at a party / at a concert / at a meeting / at a wedding', n: '' },
+          { s: '"Were there many people at the party?"', n: '' },
+          { s: '"I saw Steve at a conference on Saturday."', n: '' }
+        ]
+      },
+      {
+        title: 'IN vs AT for Buildings',
+        tag: 'Key Contrast',
+        content: `You can often use IN or AT, but:`,
+        examples: [
+          { s: 'Use AT when talking about an event at a building:', n: '"We went to a concert at the National Concert Hall."' },
+          { s: 'Use IN when thinking about the building itself:', n: '"It\'s always cold in Helen\'s house." (not at Helen\'s house)' },
+          { s: 'at the station / at the airport:', n: '"There\'s no need to meet me at the station."' }
+        ]
+      },
+      {
+        title: 'Transport: IN a car / ON a bus',
+        tag: 'Transport Rules',
+        content: `Different vehicles, different prepositions!`,
+        examples: [
+          { s: 'in a car / in a taxi', n: '"Laura arrived in a taxi."' },
+          { s: 'on a bus / on a train / on a plane / on a ship', n: '"The bus was very full."' },
+          { s: 'on a bike / on a motorbike / on a horse', n: '"Jane passed me on her bike."' }
+        ],
+        mnemonic: '🧠 Private enclosed vehicle = IN. Public or open vehicle = ON. Think: you\'re ON top of a bike, you\'re IN a car.'
+      }
+    ]
+  },
+  {
+    id: 'movement',
+    title: 'TO / AT / IN / INTO',
+    subtitle: 'Unit 126',
+    desc: 'Movement, arrival, going home',
+    icon: '🚀',
+    color: '#8b5cf6',
+    objectives: [
+      'Use TO for movement towards a place',
+      'Use IN/AT for position (no movement)',
+      'Know arrive IN vs arrive AT',
+      'Understand INTO for entering'
+    ],
+    sections: [
+      {
+        title: 'GO TO — Movement',
+        tag: 'Movement',
+        content: `Use <span class="keyword">TO</span> with verbs of movement: go, come, travel, drive, fly, return:`,
+        examples: [
+          { s: 'go to China / come to my house / drive to the airport', n: '' },
+          { s: '"Three people were taken to hospital."', n: '' },
+          { s: '"Welcome to our country!" (not Welcome in)', n: '' },
+          { s: '"We had to cancel our trip to Paris."', n: '' }
+        ]
+      },
+      {
+        title: 'Movement vs Position',
+        tag: 'Key Contrast',
+        content: `Compare TO (movement) vs IN/AT (position):`,
+        examples: [
+          { s: '"They are going TO France." → "They live IN France."', n: '' },
+          { s: '"Can you come TO the party?" → "I\'ll see you AT the party."', n: '' }
+        ]
+      },
+      {
+        title: 'ARRIVE IN vs ARRIVE AT',
+        tag: 'Get vs Arrive',
+        content: `<strong>Arrive</strong> uses different prepositions — never "arrive to"!`,
+        examples: [
+          { s: 'arrive IN — a town or country:', n: '"They arrived in Madrid / in Spain."' },
+          { s: 'arrive AT — buildings, events:', n: '"What time did you arrive at the hotel / at the airport?"' },
+          { s: 'get TO — any place:', n: '"They got to the hotel at midnight."' }
+        ],
+        mistakes: [
+          { wrong: 'arrived to the airport', right: 'arrived at the airport' },
+          { wrong: 'arrived to Madrid', right: 'arrived in Madrid' }
+        ]
+      },
+      {
+        title: 'HOME — No Preposition',
+        tag: 'Exception',
+        content: `After verbs of movement, <strong>home</strong> takes NO preposition:`,
+        examples: [
+          { s: '"What time did you get home?" (not get to home)', n: '' },
+          { s: '"I met Lisa on my way home."', n: '' }
+        ]
+      },
+      {
+        title: 'INTO — Entering',
+        tag: 'Into vs In',
+        content: `<strong>INTO</strong> = enter (a room, building, car):`,
+        examples: [
+          { s: '"I opened the door and went into the room."', n: '' },
+          { s: '"A bird flew into the kitchen."', n: '' },
+          { s: 'Opposite of INTO = OUT OF:', n: '"She got out of the car and went into a shop."' },
+          { s: 'For public transport: get ON / get OFF:', n: '"She got on the bus. Get off at the next stop."' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'other',
+    title: 'IN / ON / AT — Other Uses',
+    subtitle: 'Unit 127',
+    desc: 'Rain, TV, holiday, speed, age',
+    icon: '📡',
+    color: '#06b6d4',
+    objectives: [
+      'Use IN for weather, language, mood, opinion',
+      'Use ON for TV, radio, fire, holiday, diet',
+      'Use AT for age, speed, temperature'
+    ],
+    sections: [
+      {
+        title: 'IN — Abstract Contexts',
+        tag: 'Other IN Uses',
+        content: `<span class="keyword3">IN</span> appears in many idiomatic expressions:`,
+        examples: [
+          { s: 'in the rain / in the sun / in the shade / in the dark', n: '"We sat in the shade."' },
+          { s: 'in a language / in a currency:', n: '"How do you say \'thank you\' in Russian?"' },
+          { s: '(be/fall) in love (with somebody):', n: '"They\'re in love."' },
+          { s: 'in a (good/bad) mood:', n: '"You seem to be in a bad mood."' },
+          { s: 'in (my) opinion:', n: '"In my opinion, the film wasn\'t very good."' }
+        ]
+      },
+      {
+        title: 'ON — Media & States',
+        tag: 'Other ON Uses',
+        content: `<span class="keyword2">ON</span> for media, states and activities:`,
+        examples: [
+          { s: 'on TV / on the radio / on the phone:', n: '"I heard it on the radio."' },
+          { s: 'on fire:', n: '"That car is on fire!"' },
+          { s: 'on purpose (= intentionally):', n: '"I didn\'t do it on purpose."' },
+          { s: 'on the whole (= in general):', n: '"On the whole, I enjoy my job."' }
+        ]
+      },
+      {
+        title: 'ON — Holiday & Activities',
+        tag: 'Lifestyle Phrases',
+        content: `Many activity phrases use <span class="keyword2">ON</span>:`,
+        examples: [
+          { s: 'on holiday / on vacation:', n: '"I\'m going on holiday next week."' },
+          { s: 'on a trip / on a tour / on a cruise:', n: '"One day I\'d like to go on a world tour."' },
+          { s: 'on business:', n: '"Emma\'s away on business at the moment."' },
+          { s: 'on strike:', n: '"There are no trains. The drivers are on strike."' },
+          { s: 'on a diet:', n: '"I\'ve put on weight. I\'ll have to go on a diet."' }
+        ]
+      },
+      {
+        title: 'AT — Speed, Age, Temperature',
+        tag: 'Measurements',
+        content: `<span class="keyword">AT</span> for measurements and rates:`,
+        examples: [
+          { s: 'at the age of 16:', n: '"Tracy left school at 16." / "...at the age of 16."' },
+          { s: 'at 90 miles an hour:', n: '"The train was travelling at 120 miles an hour."' },
+          { s: 'at 100 degrees:', n: '"Water boils at 100 degrees Celsius."' }
+        ],
+        mnemonic: '🧠 AT for precise numbers: age, speed, temperature. Think of it as pointing to a number on a scale.'
+      }
+    ]
+  },
+  {
+    id: 'by',
+    title: 'BY',
+    subtitle: 'Unit 128',
+    desc: 'Transport, passive, position, difference',
+    icon: '🚂',
+    color: '#f59e0b',
+    objectives: [
+      'Use BY for how you travel (by car, by train)',
+      'Use BY in passive constructions',
+      'Know BY for chance/accident/mistake',
+      'Use BY for margins of difference'
+    ],
+    sections: [
+      {
+        title: 'BY — Chance & Accident',
+        tag: 'Fixed Expressions',
+        content: `<span class="keyword">BY</span> for unintentional or random events:`,
+        examples: [
+          { s: 'by mistake / by accident / by chance:', n: '"We met by chance." (no article after by here)' },
+          { s: 'But: on purpose (= intentional):', n: '"I didn\'t do it on purpose."' }
+        ]
+      },
+      {
+        title: 'BY — Transport',
+        tag: 'How You Travel',
+        content: `Use <span class="keyword">BY</span> to say how you travel (no article):`,
+        examples: [
+          { s: 'by car / by train / by plane / by boat / by bus / by bike', n: '' },
+          { s: 'But if you specify: use IN (car/taxi) or ON (public transport):', n: '"by car" but "in MY car" | "by train" but "on THE train"' },
+          { s: 'on foot (not by foot):', n: '"Did you come by car or on foot?"' },
+          { s: 'Also: send by post / pay by card / do by hand', n: '' }
+        ]
+      },
+      {
+        title: 'BY — Passive & Authorship',
+        tag: 'Passive Voice',
+        content: `In passive sentences, <span class="keyword">BY</span> introduces the agent:`,
+        examples: [
+          { s: '"Have you ever been bitten BY a dog?"', n: '' },
+          { s: '"The programme was watched BY millions."', n: '' },
+          { s: '"Compare: The door was opened WITH a key." (instrument)', n: '"The door was opened BY somebody." (agent)' },
+          { s: 'Authorship: a play by Shakespeare / a painting by Rembrandt', n: '' }
+        ]
+      },
+      {
+        title: 'BY — Next To',
+        tag: 'Position',
+        content: `<span class="keyword">BY</span> also means next to or beside:`,
+        examples: [
+          { s: '"The light switch is by the door."', n: '' },
+          { s: '"Come and sit by me." (= next to me)', n: '' }
+        ]
+      },
+      {
+        title: 'BY — Margin of Difference',
+        tag: 'Comparison',
+        content: `<span class="keyword">BY</span> shows the amount of difference:`,
+        examples: [
+          { s: '"Clare\'s salary has increased by ten per cent."', n: '(10% more than before)' },
+          { s: '"Carl won the race by five metres."', n: '(5m ahead of others)' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'nouns_prep',
+    title: 'Noun + Preposition',
+    subtitle: 'Unit 129',
+    desc: 'Demand for, cause of, solution to…',
+    icon: '📎',
+    color: '#ec4899',
+    objectives: [
+      'Know noun + FOR patterns (demand, reason)',
+      'Know noun + OF patterns (cause, photos)',
+      'Know noun + TO patterns (solution, key)',
+      'Know noun + WITH/BETWEEN patterns'
+    ],
+    sections: [
+      {
+        title: 'Noun + FOR',
+        tag: 'Common Patterns',
+        content: ``,
+        examples: [
+          { s: 'a demand / need FOR:', n: '"There\'s no demand for its product."' },
+          { s: 'a reason FOR:', n: '"Nobody knew the reason for the delay."' }
+        ]
+      },
+      {
+        title: 'Noun + OF',
+        tag: 'Common Patterns',
+        content: ``,
+        examples: [
+          { s: 'a picture / photo / map / plan OF:', n: '"Rachel showed me pictures of her family."' },
+          { s: 'a cause OF:', n: '"The cause of the explosion is unknown."' },
+          { s: 'damage TO:', n: '"I had to pay for the damage to the other car."' }
+        ]
+      },
+      {
+        title: 'Noun + TO',
+        tag: 'Common Patterns',
+        content: ``,
+        examples: [
+          { s: 'a solution TO a problem:', n: '"I hope we find a solution to the problem."' },
+          { s: 'a key TO a door / an answer TO a question / a reply TO a letter', n: '' },
+          { s: 'a reaction TO / an attitude TO or TOWARDS:', n: '"His attitude to his job is very negative."' },
+          { s: 'an invitation TO a party/wedding:', n: '"Did you get an invitation to the wedding?"' }
+        ]
+      },
+      {
+        title: 'Noun + IN / WITH / BETWEEN',
+        tag: 'More Patterns',
+        content: ``,
+        examples: [
+          { s: 'an increase / decrease / rise / fall IN:', n: '"There\'s been an increase in road accidents."' },
+          { s: 'a relationship / connection / contact WITH:', n: '"Do you have a good relationship with your parents?"' },
+          { s: 'a difference / connection BETWEEN two things:', n: '"There are differences between British and American English."' },
+          { s: 'an advantage OF / IN doing / TO doing:', n: '"The advantage of living alone is freedom."' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'adj_prep1',
+    title: 'Adjective + Preposition 1',
+    subtitle: 'Unit 130',
+    desc: 'Nice OF, surprised AT, angry ABOUT',
+    icon: '😊',
+    color: '#10b981',
+    objectives: [
+      'Use OF after: nice, kind, good, stupid (actions)',
+      'Use TO after: nice, rude, friendly (treatment)',
+      'Know pleased/disappointed WITH',
+      'Know angry/sorry ABOUT vs FOR'
+    ],
+    sections: [
+      {
+        title: 'OF — Character in Actions',
+        tag: 'Key Pattern',
+        content: `Use <strong>OF</strong> when describing how someone acted: nice, kind, good, generous, polite, honest, stupid, silly + OF:`,
+        examples: [
+          { s: '"It was very nice OF you to help me."', n: '(describing their action)' },
+          { s: '"It was stupid OF me to go out without a coat."', n: '' }
+        ]
+      },
+      {
+        title: 'TO — Treatment of Others',
+        tag: 'Key Pattern',
+        content: `Use <strong>TO</strong> when describing how someone treats another person:`,
+        examples: [
+          { s: '"They have always been very nice TO me." (not with me)', n: '' },
+          { s: '"Why were you so unfriendly TO Lucy?"', n: '' }
+        ]
+      },
+      {
+        title: 'WITH — Reactions to Results',
+        tag: 'With Results',
+        content: `pleased / satisfied / happy / delighted / disappointed + <strong>WITH</strong>:`,
+        examples: [
+          { s: '"They were delighted WITH the present I gave them."', n: '' },
+          { s: '"Were you happy WITH your exam results?"', n: '' }
+        ]
+      },
+      {
+        title: 'AT / BY — Surprise & Shock',
+        tag: 'Reactions',
+        content: `surprised / shocked / amazed / astonished + <strong>AT</strong> or <strong>BY</strong>:`,
+        examples: [
+          { s: '"Everybody was surprised AT/BY the news."', n: '' },
+          { s: '"I hope you weren\'t shocked BY/AT what I said."', n: '' }
+        ]
+      },
+      {
+        title: 'ABOUT / FOR — Sorry & Angry',
+        tag: 'Apologies',
+        content: `sorry / angry patterns:`,
+        examples: [
+          { s: 'sorry ABOUT a situation:', n: '"I\'m sorry about the mess."' },
+          { s: 'sorry FOR / ABOUT something you did:', n: '"I\'m sorry for shouting at you." (or sorry about shouting)' },
+          { s: 'angry / annoyed ABOUT something:', n: '"There\'s no point getting angry about things."' },
+          { s: 'angry WITH somebody FOR doing:', n: '"Are you annoyed with me for being late?"' },
+          { s: 'feel sorry FOR somebody:', n: '"I feel sorry for Mark. He\'s had bad luck."' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'verbs_prep1',
+    title: 'Verb + Preposition',
+    subtitle: 'Units 132–136',
+    desc: 'Talk to, look for, depend on, succeed in…',
+    icon: '🔧',
+    color: '#6366f1',
+    objectives: [
+      'Verb + TO: talk, listen, explain, apologise',
+      'Verb + AT: look, laugh, stare, shoot',
+      'Verb + FOR: look for, apply for, ask for',
+      'Verb + ON: depend, concentrate, insist, succeed in'
+    ],
+    sections: [
+      {
+        title: 'Verb + TO',
+        tag: 'Common Patterns',
+        content: ``,
+        examples: [
+          { s: 'talk / speak TO somebody', n: '"Who were you talking to?"' },
+          { s: 'listen TO:', n: '"I like to listen to the radio."' },
+          { s: 'explain something TO somebody:', n: '"Can you explain this word to me?" (NOT explain me)' },
+          { s: 'apologise TO somebody (for):', n: '"They apologised to me for their mistake."' },
+          { s: 'describe TO somebody:', n: '"Let me describe to you what I saw."' }
+        ]
+      },
+      {
+        title: 'No Preposition Traps',
+        tag: 'Common Mistakes',
+        content: `These verbs look like they need TO but don't:`,
+        examples: [
+          { s: 'phone / call / email / text somebody (no preposition):', n: '"I called the airline." (NOT called to)' },
+          { s: 'ask somebody (no preposition):', n: '"Can you ask me?" (NOT ask to me)' },
+          { s: 'answer somebody/something:', n: '"You didn\'t answer my email." (NOT answer to)' },
+          { s: 'thank somebody for:', n: '"He thanked me for helping." (NOT thanked to me)' }
+        ],
+        mnemonic: '🧠 Phone, call, email, text, ask, answer, thank — all direct, no TO needed!'
+      },
+      {
+        title: 'Verb + AT',
+        tag: 'Common Patterns',
+        content: ``,
+        examples: [
+          { s: 'look / stare / glance AT:', n: '"Why are you looking at me like that?"' },
+          { s: 'laugh AT:', n: '"Everybody will laugh at me."' },
+          { s: 'aim / point AT / shoot AT:', n: '"Don\'t point that knife at me!"' },
+          { s: 'shout AT (angry) vs shout TO (to be heard):', n: '"He shouted AT me angrily." vs "He shouted TO me across the street."' }
+        ]
+      },
+      {
+        title: 'Verb + FOR',
+        tag: 'Common Patterns',
+        content: ``,
+        examples: [
+          { s: 'look FOR = search for / try to find:', n: '"I\'ve lost my keys. Help me look for them."' },
+          { s: 'apply FOR a job:', n: '"Why don\'t you apply for it?"' },
+          { s: 'wait FOR:', n: '"Don\'t wait for me. I\'ll join you later."' },
+          { s: 'search FOR:', n: '"I\'ve searched the house for my keys."' },
+          { s: 'pay FOR:', n: '"We didn\'t have money to pay for the meal." (but: pay the bill/rent)' }
+        ]
+      },
+      {
+        title: 'Verb + OF / ON / IN',
+        tag: 'More Patterns',
+        content: ``,
+        examples: [
+          { s: 'depend ON / rely ON:', n: '"I don\'t know. It depends on the traffic."' },
+          { s: 'concentrate ON:', n: '"I tried to concentrate on my work."' },
+          { s: 'insist ON:', n: '"My friends insisted on coming with me."' },
+          { s: 'succeed IN:', n: '"I hope you succeed in finding a job."' },
+          { s: 'die OF / FROM:', n: '"What did he die of? A heart attack."' },
+          { s: 'suffer FROM:', n: '"Many people suffer from heart disease."' }
+        ]
+      }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════
+// QUIZ DATA
+// ═══════════════════════════════════════════
+const allQuestions = {
+  time: [
+    { q: "Mozart was born ___ Salzburg ___ 1756.", opts: ["in / in","at / in","in / at","at / at"], a: 0, type:"mc", exp:"We use IN for cities and IN for years." },
+    { q: "I'll see you ___ Friday morning.", opts: ["in","on","at","—"], a: 1, type:"mc", exp:"Day + time of day = ON: 'on Friday morning'." },
+    { q: "The train leaves ___ a few minutes.", opts: ["in","at","on","for"], a: 0, type:"mc", exp:"IN + time period = from now: 'in a few minutes'." },
+    { q: "True or False: We say 'on next Friday'.", opts: ["True","False"], a: 1, type:"tf", exp:"NEVER use AT/ON/IN before last/next/this/every. Say 'next Friday'." },
+    { q: "The concert began ___.", opts: ["in time","on time","at time","by time"], a: 1, type:"mc", exp:"ON TIME = punctual, at the planned time." },
+    { q: "We got to the station just ___ for our train.", opts: ["on time","in time","at time","by time"], a: 1, type:"mc", exp:"IN TIME = soon enough. 'Just in time' = almost too late." },
+    { q: "___ the end of the film, everyone applauded.", opts: ["In","At","On","By"], a: 1, type:"mc", exp:"AT THE END (of something) = when it finishes. Note: IN the end = finally." },
+    { q: "We had problems. ___ the end we sold the car.", opts: ["At","In","By","On"], a: 1, type:"mc", exp:"IN THE END = finally. This is different from 'at the end of something'." },
+    { q: "She was born ___ May, but I don't know which date.", opts: ["in","on","at","—"], a: 0, type:"mc", exp:"IN for months: 'in May'. ON for specific dates: 'on 16 May'." },
+    { q: "I don't like working ___ night.", opts: ["at","in","on","—"], a: 0, type:"mc", exp:"AT NIGHT = nights in general. IN THE NIGHT = a particular night." },
+    { q: "He'll be retiring from his job ___ two years.", opts: ["in","at","on","after"], a: 0, type:"mc", exp:"IN + period = time from now: 'in two years'." },
+    { q: "There are usually lots of parties ___ New Year's Eve.", opts: ["on","at","in","—"], a: 0, type:"mc", exp:"ON for specific dates/days: 'on New Year's Eve'." },
+    { q: "Fill in: I'll be back ___ a moment.", opts: ["in","at","on","by"], a: 0, type:"mc", exp:"IN a moment = very soon from now." },
+    { q: "Do you work ___ Saturday evenings?", opts: ["on","in","at","—"], a: 0, type:"mc", exp:"Day + time of day = ON: 'on Saturday evenings'." },
+    { q: "True or False: 'I'll see you Friday' is correct (no preposition).", opts: ["True","False"], a: 0, type:"tf", exp:"Yes! We often omit ON before days: 'I'll see you Friday' is acceptable." }
+  ],
+  position: [
+    { q: "There's no one ___ the room.", opts: ["in","at","on","by"], a: 0, type:"mc", exp:"IN for enclosed spaces like rooms." },
+    { q: "Who is that man standing ___ the bus stop?", opts: ["at","in","on","by"], a: 0, type:"mc", exp:"AT for specific points/locations you wait at." },
+    { q: "I sat ___ the floor and opened the letter.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON for surfaces: on the floor, on the ground, on the grass." },
+    { q: "There is a label ___ the bottle.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON the bottle = on the surface. IN the bottle = inside." },
+    { q: "Amy works ___ the sales department.", opts: ["in","at","on","for"], a: 0, type:"mc", exp:"IN for departments, offices, organisations." },
+    { q: "Our apartment is ___ the second floor.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON a floor: on the ground floor, on the first floor, etc." },
+    { q: "Vienna is ___ the river Danube.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON a river/road/coast: 'Vienna is on the Danube'." },
+    { q: "Write your name ___ the top of the page.", opts: ["at","on","in","by"], a: 0, type:"mc", exp:"AT THE TOP (of something). Also: at the bottom, at the end." },
+    { q: "I was ___ the back of the car when we had the accident.", opts: ["in","at","on","by"], a: 0, type:"mc", exp:"IN the front/back of a CAR. AT the front/back of a building." },
+    { q: "The TV is ___ the corner of the room.", opts: ["in","at","on","by"], a: 0, type:"mc", exp:"IN THE CORNER of a room. AT/ON the corner of a street." },
+    { q: "I'll meet you ___ the entrance to the hotel.", opts: ["at","in","on","by"], a: 0, type:"mc", exp:"AT the entrance = outside at that point. IN the lobby = inside the building." },
+    { q: "True or False: 'in the corner of a street' is correct.", opts: ["True","False"], a: 1, type:"tf", exp:"Streets use AT or ON the corner. IN the corner is for rooms." },
+    { q: "San Francisco is ___ the west coast of the United States.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON the coast / ON a river / ON a road." },
+    { q: "I wrote the date ___ the back of the photo.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON the front/back of paper/envelope/photo (it's a surface)." },
+    { q: "There isn't a cloud ___ the sky.", opts: ["in","on","at","by"], a: 0, type:"mc", exp:"IN the sky, IN the world — enclosed conceptual spaces." }
+  ],
+  other: [
+    { q: "I'll be ___ work until 5.30.", opts: ["at","in","on","by"], a: 0, type:"mc", exp:"Fixed phrase: AT work, AT school, AT university, AT home." },
+    { q: "Anna's mother is ___ hospital.", opts: ["in","at","on","by"], a: 0, type:"mc", exp:"Fixed phrase: IN hospital, IN prison, IN bed." },
+    { q: "We went to a concert ___ the National Concert Hall.", opts: ["at","in","on","by"], a: 0, type:"mc", exp:"AT for events at buildings." },
+    { q: "Laura arrived ___ a taxi.", opts: ["in","on","at","by"], a: 0, type:"mc", exp:"IN for cars and taxis. ON for buses, trains, bikes." },
+    { q: "We travelled ___ the 6.45 train.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON the train (specific train). By train (general method)." },
+    { q: "Jess usually goes to work ___ bus.", opts: ["by","on","in","at"], a: 0, type:"mc", exp:"BY bus/train/car = the method of travel (no article)." },
+    { q: "I heard the weather forecast ___ the radio.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON the radio, ON TV, ON the phone." },
+    { q: "I'm going ___ holiday next week.", opts: ["on","in","at","by"], a: 0, type:"mc", exp:"ON holiday / on vacation / on a trip / on a diet / on strike." },
+    { q: "We met ___ chance. We hadn't arranged it.", opts: ["by","on","in","at"], a: 0, type:"mc", exp:"BY chance / by accident / by mistake (unintentional events)." },
+    { q: "I didn't do it ___ purpose. It was an accident.", opts: ["on","by","in","at"], a: 0, type:"mc", exp:"ON purpose = intentional. Contrast: by accident = unintentional." },
+    { q: "Tracy left school ___ the age of 16.", opts: ["at","in","on","by"], a: 0, type:"mc", exp:"AT the age of / AT 100 degrees / AT 90 mph." },
+    { q: "Water boils ___ 100 degrees Celsius.", opts: ["at","in","on","by"], a: 0, type:"mc", exp:"AT 100 degrees — AT for precise measurements." },
+    { q: "True or False: 'She's on a diet' is correct.", opts: ["True","False"], a: 0, type:"tf", exp:"Correct! ON a diet, ON strike, ON a cruise, ON holiday." },
+    { q: "In my ___, the film wasn't very good.", opts: ["opinion","view at","idea in","thought on"], a: 0, type:"mc", exp:"IN MY OPINION is the fixed phrase." },
+    { q: "I don't care ___ hot weather.", opts: ["for","about","of","with"], a: 0, type:"mc", exp:"I don't care FOR something = I don't like it. Care ABOUT = think it's important." }
+  ]
+};
+
+// Build mixed set
+function buildQuizSet(setId) {
+  if (setId === 'mixed') {
+    const all = [...allQuestions.time, ...allQuestions.position, ...allQuestions.other];
+    return shuffle(all).slice(0, 15);
+  }
+  return shuffle(allQuestions[setId] || allQuestions.time).slice(0, 15);
+}
+
+// ═══════════════════════════════════════════
+// FLASHCARD DATA
+// ═══════════════════════════════════════════
+const flashcards = [
+  { id:'fc1', front:'AT', tag:'Time', back:'Use for specific times of day\nat 5 o\'clock • at midnight • at lunchtime • at sunset • at the moment • at the weekend • at Christmas • at night', category:'time' },
+  { id:'fc2', front:'ON', tag:'Time', back:'Use for days and specific dates\non Friday • on 16 May • on New Year\'s Day • on my birthday • on Friday morning', category:'time' },
+  { id:'fc3', front:'IN', tag:'Time', back:'Use for longer periods\nin June • in 2012 • in winter • in the 1990s • in the 20th century • in the past', category:'time' },
+  { id:'fc4', front:'ON TIME', tag:'Phrase', back:'= Punctual / not late\n"The train left ON TIME." (at the planned time)\nOpposite: late', category:'phrase' },
+  { id:'fc5', front:'IN TIME', tag:'Phrase', back:'= Soon enough\n"Will you be home in time for dinner?"\n"We got there just in time." (= almost too late)', category:'phrase' },
+  { id:'fc6', front:'AT THE END', tag:'Phrase', back:'= At the moment something finishes\n"At the end of the film, everyone applauded."\n"At the end of the month"\nNOT: in the end of…', category:'phrase' },
+  { id:'fc7', front:'IN THE END', tag:'Phrase', back:'= Finally / after a long time\n"We had problems. In the end we sold the car."\nOpposite: at first', category:'phrase' },
+  { id:'fc8', front:'IN (position)', tag:'Position', back:'For enclosed spaces\nin a room • in a building • in a town • in Italy • in the pool • in the sky • in a queue • in a photo • in the country', category:'position' },
+  { id:'fc9', front:'AT (position)', tag:'Position', back:'For specific points/locations\nat the bus stop • at the door • at the traffic lights • at reception • at the corner (street)', category:'position' },
+  { id:'fc10', front:'ON (position)', tag:'Position', back:'For surfaces and contact\non the floor • on the wall • on the ceiling • on page 7 • on an island • on the left • on the coast', category:'position' },
+  { id:'fc11', front:'in the front / in the back', tag:'Position', back:'Used for CARS\n"I was in the back of the car when we had the accident."\nContrast: AT the front/back of a building', category:'position' },
+  { id:'fc12', front:'at the front / at the back', tag:'Position', back:'Used for BUILDINGS and GROUPS\n"Let\'s sit at the front of the cinema."\n"The garden is at the back of the house."', category:'position' },
+  { id:'fc13', front:'in the corner vs\nat/on the corner', tag:'Position', back:'ROOM → in the corner\n"The TV is IN THE CORNER of the room."\n\nSTREET → at/on the corner\n"There\'s a shop AT THE CORNER of the street."', category:'position' },
+  { id:'fc14', front:'in hospital / in prison / in bed', tag:'Fixed Phrases', back:'Fixed phrases with IN (no article)\n"Anna\'s mother is IN HOSPITAL."\n"He\'s IN PRISON."\n"He\'s still IN BED."', category:'fixed' },
+  { id:'fc15', front:'at home / at work / at school', tag:'Fixed Phrases', back:'Fixed phrases with AT (no article)\n"I\'ll be AT WORK until 5.30."\n"My sister is AT UNIVERSITY."\nNote: be home OR be at home (both OK)', category:'fixed' },
+  { id:'fc16', front:'in a car / in a taxi', tag:'Transport', back:'Private enclosed vehicles → IN\n"Laura arrived IN A TAXI."\n"They didn\'t come in their car."\nContrast: ON a bus/train/plane/bike', category:'transport' },
+  { id:'fc17', front:'on a bus / on a train / on a plane', tag:'Transport', back:'Public transport and open vehicles → ON\n"The bus was very full. There were too many people ON it."\nAlso: ON a bike • ON a motorbike • ON a horse', category:'transport' },
+  { id:'fc18', front:'by car / by train / by bus', tag:'Transport', back:'BY = method of travel (no article!)\n"Jess goes to work BY BUS."\n"Did you come BY TRAIN?"\nBut: on foot (not by foot)', category:'transport' },
+  { id:'fc19', front:'on TV / on the radio / on the phone', tag:'Other ON', back:'Media and communication → ON\n"I heard it ON THE RADIO."\n"I didn\'t see the news ON TV."\n"I\'ve spoken to her ON THE PHONE."', category:'other' },
+  { id:'fc20', front:'on holiday / on a trip / on business', tag:'Other ON', back:'Activities → ON\non holiday • on a cruise • on a tour • on business • on strike • on a diet\n"I\'m going ON HOLIDAY next week."', category:'other' },
+  { id:'fc21', front:'by chance / by accident / by mistake', tag:'Other BY', back:'Unintentional / random events → BY\n"We met BY CHANCE."\n"I took your umbrella BY MISTAKE."\nContrast: ON PURPOSE (= intentional)', category:'other' },
+  { id:'fc22', front:'at the age of… / at 100 degrees', tag:'Other AT', back:'Precise measurements → AT\n"Tracy left school AT 16."\n"The train travelled AT 120 mph."\n"Water boils AT 100 degrees Celsius."', category:'other' },
+  { id:'fc23', front:'arrive IN vs arrive AT', tag:'Movement', back:'arrive IN → town or country\n"They arrived IN Madrid / IN Spain."\n\narrived AT → buildings/events\n"What time did you arrive AT the hotel?"\nNEVER: arrive to', category:'movement' },
+  { id:'fc24', front:'go home (no preposition)', tag:'Movement', back:'After movement verbs, HOME needs NO preposition\n"What time did you get HOME?" (not: get to home)\n"I met Lisa on my way HOME."', category:'movement' },
+  { id:'fc25', front:'INTO', tag:'Movement', back:'= Enter (a room, building, car)\n"I opened the door and went INTO the room."\nOpposite: OUT OF\n"She got out of the car and went into a shop."', category:'movement' },
+  { id:'fc26', front:'in my opinion\nin a good/bad mood\nin love', tag:'Other IN', back:'Abstract states → IN\n"IN MY OPINION the film wasn\'t good."\n"You seem to be IN A BAD MOOD."\n"They\'re IN LOVE."', category:'other' },
+  { id:'fc27', front:'solution TO / answer TO / key TO', tag:'Nouns+Prep', back:'These nouns take TO:\n"a solution TO the problem"\n"an answer TO a question"\n"a key TO a door"\n"a reply TO a letter"', category:'noun' },
+  { id:'fc28', front:'increase/fall IN vs cause/damage OF', tag:'Nouns+Prep', back:'IN → change amounts:\n"an increase IN accidents"\n\nOF → cause, photo, map:\n"the cause OF the explosion"\n"a photo OF the family"', category:'noun' },
+  { id:'fc29', front:'explain TO / apologise TO / describe TO', tag:'Verbs+Prep', back:'These verbs need TO before the person:\n"Explain this TO me." (NOT: explain me this)\n"They apologised TO me."\n"Describe TO me what you saw."', category:'verb' },
+  { id:'fc30', front:'depend ON / concentrate ON / insist ON', tag:'Verbs+Prep', back:'Verb + ON:\n"It depends ON the traffic."\n"Concentrate ON your work."\n"She insisted ON coming with me."\n"Succeed IN doing something"', category:'verb' }
+];
+
+// ═══════════════════════════════════════════
+// PRACTICE DATA
+// ═══════════════════════════════════════════
+const practiceExercises = [
+  {
+    title: 'Time Prepositions Fill-In',
+    instructions: 'Choose the correct preposition (at / on / in) for each sentence.',
+    questions: [
+      { q: "Mozart was born ___ 1756.", opts:["in","at","on"], a:0 },
+      { q: "I haven't seen Kate since Tuesday. I last saw her ___ Tuesday.", opts:["on","in","at"], a:0 },
+      { q: "The bus station was busy. A lot of buses were leaving ___ the same time.", opts:["at","in","on"], a:0 },
+      { q: "There are usually a lot of parties ___ New Year's Eve.", opts:["on","at","in"], a:0 },
+      { q: "My flight arrives ___ 5 o'clock ___ the morning.", opts:["at / in","in / at","on / at"], a:0 },
+      { q: "In the UK many people go home to their families ___ Christmas.", opts:["at","on","in"], a:0 },
+      { q: "This building was built ___ the fifteenth century.", opts:["in","at","on"], a:0 },
+      { q: "The office is closed ___ Wednesday afternoons.", opts:["on","in","at"], a:0 }
+    ]
+  },
+  {
+    title: 'On Time or In Time?',
+    instructions: 'Choose between ON TIME and IN TIME.',
+    questions: [
+      { q: "The bus is usually ___, but it was late this morning.", opts:["on time","in time"], a:0 },
+      { q: "We nearly missed our train. We got to the station just ___.", opts:["in time","on time"], a:0 },
+      { q: "I almost forgot Joe's birthday. Fortunately I remembered ___.", opts:["in time","on time"], a:0 },
+      { q: "The conference was well-organised. Everything began and finished ___.", opts:["on time","in time"], a:0 },
+      { q: "I want to get home ___ to watch the game on TV.", opts:["in time","on time"], a:0 }
+    ]
+  },
+  {
+    title: 'Position: IN, AT, or ON?',
+    instructions: 'Choose the correct preposition.',
+    questions: [
+      { q: "There were some people swimming ___ the river.", opts:["in","at","on"], a:0 },
+      { q: "There was a long queue of people ___ the bus stop.", opts:["at","in","on"], a:0 },
+      { q: "You'll find the weather forecast ___ the back page.", opts:["on","in","at"], a:0 },
+      { q: "My brother lives ___ a small village ___ the south-west.", opts:["in / in","on / at","at / in"], a:0 },
+      { q: "I like that picture hanging ___ the wall ___ the kitchen.", opts:["on / in","in / on","at / in"], a:0 },
+      { q: "Emily was sitting ___ the balcony reading a book.", opts:["on","in","at"], a:0 }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function addXP(amount) {
+  state.xp += amount;
+  saveState();
+  updateHomeStats();
+}
+
+// ═══════════════════════════════════════════
+// VIEW NAVIGATION
+// ═══════════════════════════════════════════
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  const bn = document.getElementById('bn-' + id);
+  if (bn) bn.classList.add('active');
+  if (id === 'lesson') renderModuleList();
+  if (id === 'home') updateHomeStats();
+}
+
+// ═══════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════
+function renderModuleGrid() {
+  const grid = document.getElementById('moduleGrid');
+  grid.innerHTML = '';
+  modules.forEach(m => {
+    const done = state.lessonsCompleted.includes(m.id);
+    const div = document.createElement('div');
+    div.className = 'module-card' + (done ? ' done' : '');
+    div.innerHTML = `
+      <div class="mc-num">${m.subtitle}</div>
+      <h3>${m.icon} ${m.title}</h3>
+      <p>${m.desc}</p>
+      <div class="mc-badge">${done ? '✓ Done' : m.sections.length + ' topics'}</div>
+      <div class="mc-progress"><div class="mc-progress-fill" style="width:${done?'100':'0'}%"></div></div>
+    `;
+    div.onclick = () => openLesson(m);
+    grid.appendChild(div);
+  });
+}
+
+function updateHomeStats() {
+  const xpMax = 500;
+  document.getElementById('xpFill').style.width = Math.min(100, (state.xp / xpMax) * 100) + '%';
+  document.getElementById('xpLabel').textContent = state.xp + ' / ' + xpMax;
+  document.getElementById('statLessons').textContent = state.lessonsCompleted.length;
+  document.getElementById('streakNum').textContent = state.streak;
+  const bestScores = Object.values(state.quizBests);
+  document.getElementById('statQuizScore').textContent = bestScores.length ? Math.max(...bestScores) + '%' : '—';
+  document.getElementById('statCards').textContent = state.cardsLearned;
+  renderModuleGrid();
+}
+
+// ═══════════════════════════════════════════
+// LESSONS
+// ═══════════════════════════════════════════
+function renderModuleList() {
+  const content = document.getElementById('lessonContent');
+  content.innerHTML = `<div class="lesson-header"><div class="section-title">📚 All Modules</div></div>`;
+  const grid = document.createElement('div');
+  grid.className = 'module-grid';
+  modules.forEach(m => {
+    const done = state.lessonsCompleted.includes(m.id);
+    const card = document.createElement('div');
+    card.className = 'module-card' + (done ? ' done' : '');
+    card.innerHTML = `<div class="mc-num">${m.subtitle}</div><h3>${m.icon} ${m.title}</h3><p>${m.desc}</p>`;
+    card.onclick = () => openLesson(m);
+    grid.appendChild(card);
+  });
+  content.appendChild(grid);
+}
+
+function openLesson(m) {
+  showView('lesson');
+  const content = document.getElementById('lessonContent');
+  content.innerHTML = '';
+
+  const header = document.createElement('div');
+  header.className = 'lesson-header';
+  header.innerHTML = `
+    <button class="back-btn" onclick="renderModuleList()">← Back to Modules</button>
+    <h1>${m.icon} ${m.title}</h1>
+    <div class="subtitle">${m.subtitle} · ${m.sections.length} topics</div>
+  `;
+  content.appendChild(header);
+
+  const objBox = document.createElement('div');
+  objBox.className = 'objectives-box';
+  objBox.innerHTML = `<h4>Learning Objectives</h4><ul>${m.objectives.map(o=>`<li>${o}</li>`).join('')}</ul>`;
+  content.appendChild(objBox);
+
+  m.sections.forEach(sec => {
+    const s = document.createElement('div');
+    s.className = 'lesson-section';
+    let html = `<h3><span class="section-tag">${sec.tag}</span> ${sec.title}</h3>`;
+    if (sec.content) html += `<p>${sec.content}</p>`;
+    if (sec.rule) {
+      html += '<div class="rule-grid">';
+      sec.rule.forEach(r => {
+        html += `<div class="rule-pill"><div class="rp-word" style="color:${r.color}">${r.word}</div><p>${r.desc}<br><em style="font-size:.7rem">${r.examples.join(' · ')}</em></p></div>`;
+      });
+      html += '</div>';
+    }
+    if (sec.examples) {
+      sec.examples.forEach(ex => {
+        html += `<div class="example-block"><p>${ex.s}</p>${ex.n ? `<div class="ex-note">${ex.n}</div>` : ''}</div>`;
+      });
+    }
+    if (sec.mnemonic) {
+      html += `<div class="mnemonic-box"><div class="mn-title">💡 Memory Trick</div><p>${sec.mnemonic.replace('🧠 ','')}</p></div>`;
+    }
+    if (sec.mistakes) {
+      html += `<div class="mistake-box"><div class="mk-title">⚠️ Common Mistakes</div>`;
+      sec.mistakes.forEach(mk => {
+        html += `<div class="mk-row"><span class="mk-wrong">✗ ${mk.wrong}</span><span>→</span><span class="mk-right">✓ ${mk.right}</span></div>`;
+      });
+      html += '</div>';
+    }
+    s.innerHTML = html;
+    content.appendChild(s);
+  });
+
+  const cta = document.createElement('div');
+  cta.className = 'lesson-cta';
+  cta.innerHTML = `
+    <button class="btn-primary" onclick="markLessonDone('${m.id}')">✓ Mark Complete</button>
+    <button class="btn-secondary" onclick="showView('quiz');initQuiz('${m.id}')">Take Quiz →</button>
+  `;
+  content.appendChild(cta);
+}
+
+function markLessonDone(id) {
+  if (!state.lessonsCompleted.includes(id)) {
+    state.lessonsCompleted.push(id);
+    addXP(50);
+    state.streak++;
+    showToast('🎉 Lesson complete! +50 XP');
+  } else {
+    showToast('Already completed!');
+  }
+  saveState();
+}
+
+// ═══════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════
+let currentQuizSet = 'mixed';
+
+function selectQuizTab(btn, setId) {
+  document.querySelectorAll('#quizTabBar .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentQuizSet = setId;
+  const counts = { mixed:15, time: allQuestions.time.length, position: allQuestions.position.length, other: allQuestions.other.length };
+  document.getElementById('qSelCount').textContent = Math.min(15, counts[setId]);
+  const best = state.quizBests[setId];
+  document.getElementById('qBestScore').textContent = best !== undefined ? best + '%' : '—';
+  document.getElementById('qAttempts').textContent = state.quizAttempts[setId] || 0;
+}
+
+function startQuiz() {
+  state.quiz.set = currentQuizSet;
+  state.quiz.questions = buildQuizSet(currentQuizSet);
+  state.quiz.idx = 0;
+  state.quiz.score = 0;
+  state.quiz.answered = false;
+  state.quiz.userAnswers = [];
+  document.getElementById('quizSelectorWrap').style.display = 'none';
+  document.getElementById('quizGameWrap').style.display = 'block';
+  renderQuestion();
+}
+
+function initQuiz(setId) {
+  document.getElementById('quizSelectorWrap').style.display = 'block';
+  document.getElementById('quizGameWrap').style.display = 'none';
+  if (setId && setId !== 'quiz') {
+    // auto-start for module quiz
+    currentQuizSet = 'mixed';
+  }
+}
+
+function renderQuestion() {
+  const { questions, idx, score } = state.quiz;
+  const wrap = document.getElementById('quizGameWrap');
+  if (idx >= questions.length) { renderResult(); return; }
+  const q = questions[idx];
+  const pct = (idx / questions.length) * 100;
+  const letters = ['A','B','C','D'];
+  wrap.innerHTML = `
+    <div class="quiz-header">
+      <span class="quiz-counter">Question ${idx+1} of ${questions.length}</span>
+      <span class="quiz-score-live">Score: ${score}</span>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-card">
+      <div class="quiz-type-tag">${q.type === 'tf' ? 'True / False' : 'Multiple Choice'}</div>
+      <div class="quiz-question">${q.q.replace('___', '<span class="quiz-blank">___</span>')}</div>
+      <div class="options-grid">
+        ${q.opts.map((opt,i) => `
+          <button class="option-btn" onclick="selectAnswer(${i})" id="opt${i}">
+            <div class="option-letter">${letters[i]}</div>
+            <span>${opt}</span>
+          </button>`).join('')}
+      </div>
+      <div id="feedbackBox"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-secondary" onclick="endQuiz()" style="flex:0.5">✕ End Quiz</button>
+      <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Next →</button>
+    </div>
+  `;
+}
+
+function selectAnswer(optIdx) {
+  if (state.quiz.answered) return;
+  state.quiz.answered = true;
+  const q = state.quiz.questions[state.quiz.idx];
+  const isCorrect = optIdx === q.a;
+  if (isCorrect) state.quiz.score++;
+  state.quiz.userAnswers.push({ chosen: optIdx, correct: q.a, isCorrect });
+
+  q.opts.forEach((_, i) => {
+    const btn = document.getElementById('opt' + i);
+    if (btn) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === optIdx && !isCorrect) btn.classList.add('wrong');
+    }
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (fb) {
+    fb.className = 'feedback-box ' + (isCorrect ? 'correct' : 'wrong');
+    fb.innerHTML = `<strong>${isCorrect ? '✓ Correct!' : '✗ Not quite...'}</strong>${q.exp}`;
+  }
+  const nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) nextBtn.style.display = 'block';
+}
+
+function nextQuestion() {
+  state.quiz.idx++;
+  state.quiz.answered = false;
+  renderQuestion();
+}
+
+function endQuiz() {
+  document.getElementById('quizSelectorWrap').style.display = 'block';
+  document.getElementById('quizGameWrap').style.display = 'none';
+}
+
+function renderResult() {
+  const { questions, score, set } = state.quiz;
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+  const wrong = state.quiz.userAnswers.filter(a => !a.isCorrect).length;
+
+  if (!state.quizBests[set] || pct > state.quizBests[set]) state.quizBests[set] = pct;
+  state.quizAttempts[set] = (state.quizAttempts[set] || 0) + 1;
+  addXP(score * 5);
+  saveState();
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '😊' : '💪';
+  let title = pct >= 90 ? 'Excellent!' : pct >= 70 ? 'Great Job!' : pct >= 50 ? 'Good Start!' : 'Keep Practising!';
+
+  document.getElementById('quizGameWrap').innerHTML = `
+    <div class="quiz-result">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-title">${title}</div>
+      <div class="result-score">${pct}%</div>
+      <div class="result-sub">${score} out of ${total} correct</div>
+      <div class="result-stats">
+        <div class="rs-card"><div class="rs-num" style="color:var(--accent3)">${score}</div><div class="rs-lbl">Correct</div></div>
+        <div class="rs-card"><div class="rs-num" style="color:#e74c3c">${wrong}</div><div class="rs-lbl">Wrong</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-primary" onclick="retryQuiz()">Retry Quiz</button>
+        <button class="btn-secondary" onclick="endQuiz()">Back to Menu</button>
+      </div>
+    </div>
+  `;
+}
+
+function retryQuiz() {
+  state.quiz.questions = buildQuizSet(state.quiz.set);
+  state.quiz.idx = 0;
+  state.quiz.score = 0;
+  state.quiz.answered = false;
+  state.quiz.userAnswers = [];
+  renderQuestion();
+}
+
+// ═══════════════════════════════════════════
+// FLASHCARDS ENGINE
+// ═══════════════════════════════════════════
+let fcTab = 'all';
+
+function selectFCTab(btn, setId) {
+  document.querySelectorAll('.view.active .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  fcTab = setId;
+  initFlashcards();
+}
+
+function initFlashcards() {
+  let deck = [...flashcards];
+  if (fcTab === 'hard') {
+    deck = flashcards.filter(c => state.fcRatings[c.id] === 'hard');
+    if (!deck.length) { document.getElementById('flashcardArea').innerHTML = '<div class="lesson-section"><p style="text-align:center;padding:20px">No hard cards yet! Rate some cards as "Hard" first.</p></div>'; return; }
+  } else if (fcTab === 'again') {
+    deck = flashcards.filter(c => state.fcRatings[c.id] === 'again');
+    if (!deck.length) { document.getElementById('flashcardArea').innerHTML = '<div class="lesson-section"><p style="text-align:center;padding:20px">No review cards yet! Rate some cards as "Again" first.</p></div>'; return; }
+  }
+  state.fc.deck = shuffle(deck);
+  state.fc.idx = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const { deck, idx } = state.fc;
+  if (!deck.length) return;
+  const card = deck[idx];
+  const pct = ((idx) / deck.length) * 100;
+  const seen = Object.keys(state.fcRatings).length;
+  const area = document.getElementById('flashcardArea');
+
+  const dots = deck.map((c, i) => {
+    const r = state.fcRatings[c.id];
+    let cls = 'fc-dot';
+    if (i < idx) cls += ' ' + (r || 'seen');
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  area.innerHTML = `
+    <div class="fc-controls">
+      <span class="fc-counter">Card ${idx+1} of ${deck.length}</span>
+      <div class="fc-actions">
+        <button class="fc-action-btn" onclick="shuffleFC()">🔀 Shuffle</button>
+        <span style="font-size:.75rem;color:var(--accent3);align-self:center">${seen} learned</span>
+      </div>
+    </div>
+    <div class="fc-progress-dots">${dots}</div>
+    <div class="fc-tap-hint">Tap the card to flip it</div>
+    <div class="flashcard-scene" id="fcScene" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="flashcard-face">
+          <div class="fc-tag">${card.tag}</div>
+          <div class="fc-main-text">${card.front}</div>
+          <div class="fc-hint">tap to reveal →</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="fc-tag">${card.tag}</div>
+          <div class="fc-main-text" style="font-size:clamp(.85rem,2.5vw,1.1rem);white-space:pre-line">${card.back}</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-rating">
+      <button class="fc-rate-btn again" onclick="rateCard('again')">🔁 Again</button>
+      <button class="fc-rate-btn hard" onclick="rateCard('hard')">😓 Hard</button>
+      <button class="fc-rate-btn good" onclick="rateCard('good')">✓ Got It</button>
+    </div>
+    <div class="fc-nav">
+      <button class="btn-secondary" onclick="prevCard()" ${idx===0?'disabled':''}>← Prev</button>
+      <button class="btn-primary" onclick="nextCard()">${idx===deck.length-1?'Finish →':'Next →'}</button>
+    </div>
+  `;
+}
+
+function flipCard() {
+  const scene = document.getElementById('fcScene');
+  if (scene) scene.classList.toggle('flipped');
+}
+
+function rateCard(rating) {
+  const card = state.fc.deck[state.fc.idx];
+  state.fcRatings[card.id] = rating;
+  if (rating === 'good') {
+    state.cardsLearned = new Set(Object.entries(state.fcRatings).filter(([k,v]) => v === 'good').map(([k]) => k)).size;
+  }
+  saveState();
+  showToast(rating === 'good' ? '✓ Marked as learned!' : rating === 'hard' ? '⚠ Marked as hard' : '🔁 Will review again');
+  nextCard();
+}
+
+function nextCard() {
+  const { deck, idx } = state.fc;
+  if (idx >= deck.length - 1) {
+    showToast('🎉 Deck complete! +20 XP');
+    addXP(20);
+    state.fc.idx = 0;
+  } else {
+    state.fc.idx++;
+  }
+  renderFlashcard();
+}
+
+function prevCard() {
+  if (state.fc.idx > 0) { state.fc.idx--; renderFlashcard(); }
+}
+
+function shuffleFC() {
+  state.fc.deck = shuffle(state.fc.deck);
+  state.fc.idx = 0;
+  renderFlashcard();
+  showToast('🔀 Cards shuffled!');
+}
+
+// ═══════════════════════════════════════════
+// PRACTICE ENGINE
+// ═══════════════════════════════════════════
+let practiceExIdx = 0;
+let practiceQIdx = 0;
+let practiceScore = 0;
+let practiceAnswered = [];
+
+function initPractice() {
+  practiceExIdx = 0;
+  practiceQIdx = 0;
+  practiceScore = 0;
+  practiceAnswered = [];
+  renderPracticeSelector();
+}
+
+function renderPracticeSelector() {
+  const pc = document.getElementById('practiceContent');
+  pc.innerHTML = `
+    <div class="practice-selector">
+      ${practiceExercises.map((ex, i) => `
+        <div class="practice-tile" onclick="startPracticeEx(${i})">
+          <div class="pt-icon">${['⏰','🕐','📍'][i]}</div>
+          <div class="pt-title">${ex.title}</div>
+          <div class="pt-sub">${ex.questions.length} questions</div>
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+function startPracticeEx(idx) {
+  practiceExIdx = idx;
+  practiceQIdx = 0;
+  practiceScore = 0;
+  practiceAnswered = [];
+  renderPracticeQuestion();
+}
+
+function renderPracticeQuestion() {
+  const ex = practiceExercises[practiceExIdx];
+  const pc = document.getElementById('practiceContent');
+  if (practiceQIdx >= ex.questions.length) {
+    const pct = Math.round((practiceScore / ex.questions.length) * 100);
+    pc.innerHTML = `
+      <div class="quiz-result" style="margin-top:0">
+        <div class="result-emoji">${pct>=80?'🌟':'💪'}</div>
+        <div class="result-title">${pct>=80?'Well Done!':'Keep Practising!'}</div>
+        <div class="result-score">${pct}%</div>
+        <div class="result-sub">${practiceScore} / ${ex.questions.length} correct</div>
+        <div class="result-btns">
+          <button class="btn-primary" onclick="startPracticeEx(${practiceExIdx})">Try Again</button>
+          <button class="btn-secondary" onclick="renderPracticeSelector()">All Exercises</button>
+        </div>
+      </div>`;
+    addXP(practiceScore * 3);
+    return;
+  }
+  const q = ex.questions[practiceQIdx];
+  pc.innerHTML = `
+    <button class="back-btn" onclick="renderPracticeSelector()">← Back</button>
+    <div class="quiz-card" style="margin-bottom:16px">
+      <div class="quiz-type-tag">${ex.title} · ${practiceQIdx+1} / ${ex.questions.length}</div>
+      <div class="quiz-progress-bar" style="margin-bottom:16px"><div class="quiz-progress-fill" style="width:${(practiceQIdx/ex.questions.length)*100}%"></div></div>
+      <div class="quiz-question">${q.q.replace('___','<span class="quiz-blank">___</span>').replace(/ ___ /g,' <span class="quiz-blank">___</span> ')}</div>
+      <div class="options-grid">
+        ${q.opts.map((opt,i)=>`<button class="option-btn" onclick="answerPractice(${i})" id="popt${i}"><div class="option-letter">${['A','B','C'][i]}</div><span>${opt}</span></button>`).join('')}
+      </div>
+      <div id="pFeedback"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-primary" id="pNextBtn" onclick="nextPractice()" style="display:none">Next →</button>
+    </div>
+  `;
+}
+
+function answerPractice(optIdx) {
+  const q = practiceExercises[practiceExIdx].questions[practiceQIdx];
+  const isCorrect = optIdx === q.a;
+  if (isCorrect) practiceScore++;
+  document.querySelectorAll('[id^="popt"]').forEach((btn,i) => {
+    btn.disabled = true;
+    if (i === q.a) btn.classList.add('correct');
+    else if (i === optIdx && !isCorrect) btn.classList.add('wrong');
+  });
+  const fb = document.getElementById('pFeedback');
+  if (fb) {
+    fb.className = 'feedback-box ' + (isCorrect ? 'correct' : 'wrong');
+    fb.innerHTML = `<strong>${isCorrect ? '✓ Correct!' : '✗ The answer is: ' + q.opts[q.a]}</strong>`;
+  }
+  const nb = document.getElementById('pNextBtn');
+  if (nb) nb.style.display = 'block';
+}
+
+function nextPractice() {
+  practiceQIdx++;
+  renderPracticeQuestion();
+}
+
+// ═══════════════════════════════════════════
+// DARK MODE
+// ═══════════════════════════════════════════
+let isDark = false;
+document.getElementById('darkBtn').addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+  document.getElementById('darkBtn').textContent = isDark ? '☀️' : '🌙';
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+loadState();
+updateHomeStats();
+setTimeout(() => document.getElementById('splash').style.display = 'none', 2400);
+</script>
+</body>
+</html>
